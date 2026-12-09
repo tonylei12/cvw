@@ -103,9 +103,12 @@ module trap import cvw::*;  #(parameter cvw_t P) (
     else if (~MIDELEG_REGW[9] & ValidIntsM[9])                CauseM = 5'd9;  // not delegated Supervisor External Int
     else if (~MIDELEG_REGW[1] & ValidIntsM[1])                CauseM = 5'd1;  // not delegated Supervisor Sw Int
     else if (~MIDELEG_REGW[5] & ValidIntsM[5])                CauseM = 5'd5;  // not delegated Supervisor Timer Int
+    else if (P.SSCOFPMF_SUPPORTED
+              & ~MIDELEG_REGW[13] & ValidIntsM[13])           CauseM = 5'd13;  // not delegated Counter Overflow Int
     else if (ValidIntsM[9])                                   CauseM = 5'd9;  // delegated Supervisor External Int
     else if (ValidIntsM[1])                                   CauseM = 5'd1;  // delegated Supervisor Sw Int
     else if (ValidIntsM[5])                                   CauseM = 5'd5;  // delegated Supervisor Timer Int
+    else if (P.SSCOFPMF_SUPPORTED & ValidIntsM[13])           CauseM = 5'd13; // delegated Counter Overflow Int
     else if (BothInstrPageFaultM)                             CauseM = 5'd12;
     else if (BothInstrAccessFaultM)                           CauseM = 5'd1;
     else if (IllegalInstrFaultM)                              CauseM = 5'd2;
